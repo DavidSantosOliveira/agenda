@@ -19,3 +19,7 @@ Tudo já está configurado com o seu projeto Firebase. Faltam só 3 passos, todo
 - No celular: menu do navegador > "Adicionar à tela inicial".
 
 Guarde esta pasta no HD externo. O GitHub é a segunda cópia.
+
+## Atualização — como enviar as fotos
+1. No repositório do GitHub, clique em **Add file > Upload files**, e arraste as fotos já reduzidas para dentro de uma pasta chamada `img` (digite `img/` ao criar).
+2. No painel (#admin) > **Ajustes > Fotos**, escreva o caminho, por exemplo `img/david.jpg`.
