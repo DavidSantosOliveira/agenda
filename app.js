@@ -2,7 +2,8 @@
 firebase.initializeApp(FIREBASE_CONFIG);
 const db=firebase.firestore(),auth=firebase.auth(),WA_QR="https://wa.me/qr/Z7GPABT32R7PK1";
 const DN=["dom","seg","ter","qua","qui","sex","sáb"],MN=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
-const CATS={barbearia:["✂","Serviços de barbearia","Corte, barba e combo"],noivo:["🤵","Assessoria ao noivo","Planos Gold e Diamante"],imagem:["✨","Consultoria de imagem","Completa e coloração pessoal"]};
+const IC={b:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>`,n:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 8l7 4-7 4zM21 8l-7 4 7 4zM10 10h4v4h-4z"/></svg>`,i:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>`};
+const CATS={barbearia:[IC.b,"Serviços de barbearia","Corte, barba e combo"],noivo:[IC.n,"Assessoria ao noivo","Planos Gold e Diamante"],imagem:[IC.i,"Consultoria de imagem","Completa e coloração pessoal"]};
 const DEF={wa:"",rules:"Em caso de atraso superior a 10 minutos, o horário poderá ser remarcado. Cancelamentos devem ser avisados com antecedência. (Diretrizes definitivas em breve.)",
 hours:{start:"09:00",end:"19:00",step:30,days:[1,2,3,4,5,6]},portfolio:[],depo:[],services:[
 {id:"corte",cat:"barbearia",name:"Corte de Cabelo",dur:45,price:50,book:1},{id:"barba",cat:"barbearia",name:"Aparo de Barba",dur:30,price:35,book:1},
@@ -21,23 +22,23 @@ const sn=b=>($(b.svc)||{name:"Serviço"}).name;
 const confirmMsg=b=>`Olá, ${b.name}! Seu agendamento está confirmado ✅\n\n${sn(b)}\n📅 ${fd(b.date)} às ${b.time}\n\n${C.rules}\n\n— David Oliveira Consultoria de Imagem`;
 const remindMsg=b=>`Olá, ${b.name}! Lembrete: amanhã, ${b.time}, você tem ${sn(b)} comigo. Posso confirmar sua presença? 🙂\n\n— David Oliveira Consultoria de Imagem`;
 const isAdm=()=>U&&!U.isAnonymous;
-const toast=t=>{const e=document.createElement("div");e.className="toast";e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),1800)};
-const sc=()=>db.doc("config/main").set(C).then(()=>toast("Salvo ✓"),()=>toast("Erro ao salvar"));
+const toast=t=>{const e=document.createElement("div");e.className="toast";e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),3500)};
+const sc=()=>db.doc("config/main").set(C).then(()=>toast("Salvo ✓"),e=>toast(e.code==="permission-denied"?"Sem permissão para salvar. Veja o e-mail logado e as regras.":"Erro ao salvar: "+(e.code||"desconhecido")));
 auth.onAuthStateChanged(u=>{U=u;if(!u)auth.signInAnonymously().catch(()=>{});else if(!booted){booted=1;boot()}});
 async function boot(){app.innerHTML='<p class="mut" style="text-align:center;margin-top:30vh">Carregando…</p>';
 try{const d=await db.doc("config/main").get();if(d.exists)C={...DEF,...d.data()}}catch(e){}
 if(location.hash==="#admin")v={n:"admin",tab:"ag"};draw()}
 window.onhashchange=()=>{if(location.hash==="#admin"&&v.n!=="admin")go("admin",{tab:"ag"})};
-function go(n,p){v=Object.assign({n},p||{});if(n!=="admin"&&location.hash)history.replaceState(null,"",location.pathname);draw();scrollTo(0,0)}
+function go(n,p){v=Object.assign({n},p||{});if(n!=="admin"&&location.hash)history.replaceState(null,"",location.pathname);draw();app.classList.remove("fade");void app.offsetWidth;app.classList.add("fade");scrollTo(0,0)}
 const back=(to,c)=>`<button class="back" onclick="go('${to}'${c?",{cat:'"+c+"'}":""})">‹ Voltar</button>`;
 function draw(){app.innerHTML=({home,cat,book,done,admin})[v.n]();if(v.n==="home")loadMine()}
 /* ---------- CLIENTE ---------- */
 function home(){const pf=(C.portfolio||[]).filter(u=>/^https:\/\//.test(u)),dp=(C.depo||[]).map(l=>l.split("|")).filter(a=>a[1]);
-return `<div class="hero"><div class="brand">Petrópolis · RJ</div><h1>David Oliveira<br>Consultoria de Imagem</h1><p class="sub">Excelência, técnica e cuidado humano. Escolha o que você precisa e agende em poucos toques.</p></div><div id="mine"></div>`+
+return `<header class="top"><div class="mono">D</div><div class="brand">Petrópolis · RJ</div><h1>David Oliveira<br><em>Consultoria de Imagem</em></h1><p class="sub">Excelência, técnica e cuidado humano, do corte ao traje do grande dia.</p><div class="pill">Atendimento com hora marcada</div></header><p class="lbl">Como posso te ajudar?</p><div id="mine"></div>`+
 Object.entries(CATS).map(([k,c])=>`<button class="card cat" onclick="go('cat',{cat:'${k}'})"><span class="ico">${c[0]}</span><span><b>${c[1]}</b><small>${c[2]}</small></span><span class="arrow">›</span></button>`).join("")+
 (pf.length?`<h2 style="margin-top:28px">Antes e depois</h2><div class="pf">${pf.map(u=>`<img loading="lazy" alt="Trabalho de David Oliveira" src="${h(u)}">`).join("")}</div>`:"")+
 (dp.length?`<h2 style="margin-top:28px">Quem já passou por aqui</h2>`+dp.map(a=>`<div class="card"><div class="q">“${h(a[1])}”</div><div class="mut" style="margin-top:6px">— ${h(a[0])}</div></div>`).join(""):"")+
-`<div class="foot"><a href="#admin">Área do profissional</a></div>`}
+`<div class="foot"><a class="btn ghost" target="_blank" rel="noopener" href="${wa(C.wa,"Olá, David! Gostaria de tirar uma dúvida.")}">Falar com David no WhatsApp</a><p><a href="#admin">Área do profissional</a></p></div>`}
 async function loadMine(){if(!U)return;try{const q=await db.collection("bookings").where("uid","==",U.uid).get(),td=ymd(new Date());
 MINE=q.docs.map(d=>({id:d.id,...d.data()})).filter(b=>b.date>=td).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
 const el=document.getElementById("mine");if(el&&MINE.length)el.innerHTML=`<h2>Meus agendamentos</h2>`+MINE.map(b=>`<div class="card"><span class="tag">${fd(b.date)} · ${b.time}</span><div><b>${h(sn(b))}</b></div><div class="acts"><button class="btn sm ghost" onclick="rem('${b.id}')">Remarcar</button><button class="btn sm ghost" onclick="askDel('${b.id}')">${v.del===b.id?"Toque para cancelar":"Cancelar"}</button></div></div>`).join("")}catch(e){}}
@@ -52,7 +53,7 @@ for(let m=M(H.start);m+s.dur<=end;m+=H.step)if(m>=td&&!busy.some(b=>m<b.end&&b.s
 async function pick(k){v.d=k;v.t="";v.busy=null;draw();try{v.busy=await getBusy(k)}catch(e){v.busy=[]}draw()}
 function book(){const s=$(v.svc),days=[];for(let i=0;i<14;i++){const d=new Date();d.setDate(d.getDate()+i);days.push(d)}
 let sl="";if(v.d){if(!v.busy)sl=`<p class="mut">Carregando horários…</p>`;else{const a=slots(v.d,s,v.busy);sl=a.length?`<div class="slots">${a.map(t=>`<button class="slot ${v.t===t?"on":""}" onclick="v.t='${t}';draw()">${t}</button>`).join("")}</div>`:`<p class="mut">Sem horários livres neste dia. Escolha outra data.</p>`}}
-return back("cat",s.cat)+`<h2>${v.old?"Remarcar: ":""}${h(s.name)}</h2><p class="mut">${s.dur} min · ${brl(s.price)}</p><label>Escolha o dia</label><div class="days">${days.map(d=>{const k=ymd(d);return `<button class="day ${v.d===k?"on":""}" onclick="pick('${k}')"><small>${DN[d.getDay()]}</small><b>${d.getDate()}</b><small>${MN[d.getMonth()]}</small></button>`}).join("")}</div>${v.d?`<label>Horários disponíveis</label>${sl}`:""}`+
+return back("cat",s.cat)+`<h2>${v.old?"Remarcar: ":""}${h(s.name)}</h2><p class="mut">${s.dur} min · ${brl(s.price)}</p><div class="steps"><span class="${v.t?"dn":v.d?"":"on"}">1 · Dia</span><span class="${v.t?"dn":v.d?"on":""}">2 · Horário</span><span class="${v.t?"on":""}">3 · Seus dados</span></div><label>Escolha o dia</label><div class="days">${days.map(d=>{const k=ymd(d);return `<button class="day ${v.d===k?"on":""}" onclick="pick('${k}')"><small>${DN[d.getDay()]}</small><b>${d.getDate()}</b><small>${MN[d.getMonth()]}</small></button>`}).join("")}</div>${v.d?`<label>Horários disponíveis</label>${sl}`:""}`+
 (v.t?`<div class="card"><label style="margin-top:0">Seu nome</label><input value="${h(v.name)}" oninput="v.name=this.value" autocomplete="name"><label>WhatsApp (com DDD)</label><input type="tel" inputmode="tel" value="${h(v.phone)}" oninput="v.phone=this.value" placeholder="24 99999-9999" autocomplete="tel"><div class="mut" style="margin-top:14px"><b>Política de atraso e cancelamento</b><br>${h(C.rules)}</div><label class="chk"><input type="checkbox" ${v.acc?"checked":""} onchange="v.acc=this.checked">Li e aceito a política de atraso e cancelamento.</label><div class="acts"><button class="btn" onclick="confirmBook()">Confirmar agendamento</button></div><p class="mut" id="err" style="color:var(--bad)"></p></div>`:"")}
 async function confirmBook(){const n=v.name.trim(),p=v.phone.replace(/\D/g,""),er=document.getElementById("err"),s=$(v.svc);
 if(n.length<2||p.length<10){er.textContent="Informe seu nome e um WhatsApp válido com DDD.";return}
@@ -72,7 +73,7 @@ async function login(){const er=document.getElementById("err");try{await auth.si
 function admin(){if(!isAdm())return back("home")+`<h2>Área do profissional</h2><div class="card"><label style="margin-top:0">E-mail</label><input id="em" type="email" autocomplete="username"><label>Senha</label><input id="pw" type="password" autocomplete="current-password"><div class="acts"><button class="btn" onclick="login()">Entrar</button></div><p class="mut" id="err" style="color:var(--bad)"></p></div>`;
 if(!A){load();return `<p class="mut">Carregando painel…</p>`}
 const tabs=[["ag","Agenda"],["lem","Lembretes"],["cl","Clientes"],["sv","Serviços"],["aj","Ajustes"]];
-return `<div class="row"><h2>Painel</h2><button class="link" onclick="A=null;auth.signOut();go('home')">Sair</button></div><div class="tabs">${tabs.map(t=>`<button class="tab ${v.tab===t[0]?"on":""}" onclick="v.tab='${t[0]}';v.del='';draw()">${t[1]}</button>`).join("")}</div>`+({ag,lem,cl,sv,aj})[v.tab]()}
+return `<div class="row"><div><h2>Painel</h2><div class="mut" style="font-size:12px">${h(U.email||"")}</div></div><button class="link" onclick="A=null;auth.signOut();go('home')">Sair</button></div><div class="tabs">${tabs.map(t=>`<button class="tab ${v.tab===t[0]?"on":""}" onclick="v.tab='${t[0]}';v.del='';draw()">${t[1]}</button>`).join("")}</div>`+({ag,lem,cl,sv,aj})[v.tab]()}
 const sorted=()=>[...A.b].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
 async function askDelA(id){if(v.del===id){await delB(id);v.del="";A=null}else v.del=id;draw()}
 function ag(){const td=ymd(new Date()),L=sorted(),up=L.filter(b=>b.date>=td),cn=new Set(A.b.map(b=>b.phone));A.c.forEach(c=>cn.add(c.id));

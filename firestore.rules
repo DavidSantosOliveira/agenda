@@ -1,8 +1,8 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{db}/documents {
-    // TROQUE pelo e-mail do administrador (o mesmo cadastrado em Authentication)
-    function adm() { return request.auth != null && request.auth.token.email == "TROQUE_PELO_SEU_EMAIL"; }
+    // E-mail do administrador (o mesmo cadastrado em Authentication)
+    function adm() { return request.auth != null && request.auth.token.email == "meucorreiopessoal06@gmail.com"; }
     function mine(uid) { return request.auth != null && uid == request.auth.uid; }
     match /config/{x} { allow read: if true; allow write: if adm(); }
     match /busy/{id} {
