@@ -96,3 +96,5 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 .stp{margin:8px 0 0;padding-left:20px}.stp li{margin:6px 0}.tip .acts .link{margin-right:12px}
 .st-aguardando{background:rgba(184,152,90,.2);color:var(--gt)}.st-pago{background:rgba(61,122,74,.14);color:var(--ok)}.st-pausado,.st-expirado,.st-cancelado{background:rgba(162,59,50,.12);color:var(--bad)}
 .note small{word-break:break-all}.card .row input[type=date],.card .row input[type=time]{min-width:0}
+
+.banner{margin:0 0 18px}.bimg{width:100%;aspect-ratio:21/9;object-fit:cover;border-radius:18px;display:block}
