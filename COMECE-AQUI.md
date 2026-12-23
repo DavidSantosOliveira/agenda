@@ -23,3 +23,9 @@ Guarde esta pasta no HD externo. O GitHub é a segunda cópia.
 ## Atualização — como enviar as fotos
 1. No repositório do GitHub, clique em **Add file > Upload files**, e arraste as fotos já reduzidas para dentro de uma pasta chamada `img` (digite `img/` ao criar).
 2. No painel (#admin) > **Ajustes > Fotos**, escreva o caminho, por exemplo `img/david.jpg`.
+
+## Atualização 3 — o que fazer agora
+1. Firebase > Firestore > **Regras**: cole o novo `firestore.rules` e clique em **Publicar**.
+2. Suba TODOS os arquivos do zip no GitHub (inclui o novo `extra.js`).
+3. Crie a pasta `img` no repositório e envie as 10 fotos com os nomes exatos (`david-e-noivo.jpg`, `barbearia-barba.jpg`, `barbearia-navalha.jpg`, `barbearia-finalizacao.jpg`, `detalhe-ferramentas.jpg`, `noivo-dressing.jpg`, `noivo-corte.jpg`, `noivo-preparacao.jpg`, `noivo-pronto.jpg`, `noivo-abraco.jpg`). Foto que faltar simplesmente não aparece.
+4. No painel, em **Ajustes > Pix e gorjeta**, coloque a sua chave Pix.

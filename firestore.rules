@@ -4,14 +4,22 @@ service cloud.firestore {
     // E-mail do administrador (o mesmo cadastrado em Authentication)
     function adm() { return request.auth != null && request.auth.token.email == "meucorreiopessoal06@gmail.com"; }
     function mine(uid) { return request.auth != null && uid == request.auth.uid; }
+    // Caminho da visita de plano ligada a um horário (via índice privado vidx)
+    function vpath(id) { return /databases/$(db)/documents/subs/$(get(/databases/$(db)/documents/vidx/$(id)).data.t)/visits/$(id); }
+
     match /config/{x} { allow read: if true; allow write: if adm(); }
+
     match /busy/{id} {
       allow read: if true;
-      allow create: if request.auth != null && request.resource.data.keys().hasOnly(['date','start','end'])
+      allow create: if request.auth != null && request.resource.data.keys().hasOnly(['date','start','end','exp'])
         && request.resource.data.date is string && request.resource.data.start is int && request.resource.data.end is int
-        && request.resource.data.end > request.resource.data.start && request.resource.data.end - request.resource.data.start <= 300;
-      allow delete: if adm() || mine(get(/databases/$(db)/documents/bookings/$(id)).data.uid);
+        && request.resource.data.end > request.resource.data.start && request.resource.data.end - request.resource.data.start <= 300
+        && (!('exp' in request.resource.data) || request.resource.data.exp is int);
+      allow update: if adm();
+      allow delete: if adm() || mine(get(/databases/$(db)/documents/bookings/$(id)).data.uid)
+        || (exists(/databases/$(db)/documents/vidx/$(id)) && exists(vpath(id)) && !existsAfter(vpath(id)));
     }
+
     match /bookings/{id} {
       allow read: if adm() || mine(resource.data.uid);
       allow create: if mine(request.resource.data.uid) && request.resource.data.accepted == true
@@ -19,6 +27,37 @@ service cloud.firestore {
         && request.resource.data.phone is string && request.resource.data.phone.size() < 20;
       allow delete: if adm() || mine(resource.data.uid);
     }
+
     match /clients/{id} { allow read, write: if adm(); }
+
+    // Índice privado: liga o horário de um plano à visita (só o dono lê)
+    match /vidx/{id} {
+      allow read: if adm();
+      allow create: if request.auth != null && request.resource.data.keys().hasOnly(['t']) && request.resource.data.t is string
+        && !exists(/databases/$(db)/documents/busy/$(id)) && existsAfter(/databases/$(db)/documents/busy/$(id));
+      allow delete: if adm() || (exists(vpath(id)) && !existsAfter(vpath(id)));
+    }
+
+    // Planos mensais: o link pessoal (id do documento) é a chave de acesso do cliente
+    match /subs/{t} {
+      allow get: if true;
+      allow list: if adm();
+      allow create: if adm() || (request.auth != null && request.resource.data.status == "aguardando"
+        && request.resource.data.keys().hasOnly(['name','phone','plan','planName','price','visits','svc','status','created','adj'])
+        && request.resource.data.name is string && request.resource.data.name.size() < 80
+        && request.resource.data.phone is string && request.resource.data.phone.size() < 20);
+      allow update: if adm() || (request.auth != null && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['renew','renewAt'])
+        && request.resource.data.renew == true);
+      allow delete: if adm();
+      match /visits/{id} {
+        allow get, list: if true;
+        allow create: if (adm() || request.auth != null) && existsAfter(/databases/$(db)/documents/subs/$(t))
+          && request.resource.data.keys().hasOnly(['date','time','svc','dur','pre','exp','created']);
+        allow update: if adm();
+        allow delete: if true;
+      }
+    }
+    // Leitura de todas as visitas de planos (só o dono)
+    match /{path=**}/visits/{id} { allow read: if adm(); }
   }
 }
