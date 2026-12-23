@@ -29,3 +29,7 @@ Guarde esta pasta no HD externo. O GitHub é a segunda cópia.
 2. Suba TODOS os arquivos do zip no GitHub (inclui o novo `extra.js`).
 3. Crie a pasta `img` no repositório e envie as 10 fotos com os nomes exatos (`david-e-noivo.jpg`, `barbearia-barba.jpg`, `barbearia-navalha.jpg`, `barbearia-finalizacao.jpg`, `detalhe-ferramentas.jpg`, `noivo-dressing.jpg`, `noivo-corte.jpg`, `noivo-preparacao.jpg`, `noivo-pronto.jpg`, `noivo-abraco.jpg`). Foto que faltar simplesmente não aparece.
 4. No painel, em **Ajustes > Pix e gorjeta**, coloque a sua chave Pix.
+
+## Atualização 4 — correções
+- Suba no GitHub: `app.js`, `extra.js`, `sw.js` (as regras do Firebase não mudaram).
+- No painel (#admin), aba **Pix**: cadastre sua chave, nome do recebedor e cidade. Há uma prévia do QR Code para conferir.
