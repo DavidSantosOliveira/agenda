@@ -33,3 +33,7 @@ Guarde esta pasta no HD externo. O GitHub é a segunda cópia.
 ## Atualização 4 — correções
 - Suba no GitHub: `app.js`, `extra.js`, `sw.js` (as regras do Firebase não mudaram).
 - No painel (#admin), aba **Pix**: cadastre sua chave, nome do recebedor e cidade. Há uma prévia do QR Code para conferir.
+
+## Atualização 5 — agendamento manual e bloqueios no painel
+1. Firebase > Firestore > **Regras**: cole o novo `firestore.rules` e **Publique** (necessário: novas permissões para remarcar e bloquear).
+2. Suba no GitHub todos os arquivos do zip (novo: `admin2.js`).

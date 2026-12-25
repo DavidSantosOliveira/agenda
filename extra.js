@@ -2,8 +2,10 @@
 /* ===== utilidades ===== */
 const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,x)=>{try{localStorage.setItem(k,x)}catch(e){}}};
 const brl0=n=>"R$ "+Number(n).toLocaleString("pt-BR",{maximumFractionDigits:0});
-const ph=(n,alt,cls)=>`<img class="${cls}" src="img/${n}.jpg" alt="${h(alt)}" loading="lazy" decoding="async" onerror="phx(this)">`;
-const phx=i=>{const w=i.closest("[data-opt]");(w||i).remove()},bgx=i=>{i.parentElement.classList.remove("dark");i.remove()};
+/* Aceita .jpg, .jpeg, .JPG e .JPEG: tenta cada extensão antes de esconder a foto */
+const EXT=["jpg","jpeg","JPG","JPEG"],nx=i=>{const k=+i.dataset.e+1;if(k>=EXT.length)return false;i.dataset.e=k;i.src="img/"+i.dataset.n+"."+EXT[k];return true};
+const ph=(n,alt,cls)=>`<img class="${cls}" src="img/${n}.jpg" data-n="${n}" data-e="0" alt="${h(alt)}" loading="lazy" decoding="async" onerror="phx(this)">`;
+const phx=i=>{if(nx(i))return;const w=i.closest("[data-opt]");(w||i).remove()},bgx=i=>{if(nx(i))return;i.parentElement.classList.remove("dark");i.remove()};
 const rw=(l,x)=>isPh(x)?"":`<p><b>${l}</b><br>${x}</p>`,gv=id=>document.getElementById(id).value;
 const planDesc=p=>p.visits+(p.visits>1?" visitas":" visita")+(p.svc==="combo"?" de cabelo + barba":p.svc==="corte"?" só de cabelo":" de "+(($(p.svc)||{name:""}).name.toLowerCase()))+" por mês";
 const ORD=["1ª","2ª","3ª","4ª","5ª","6ª"],PL=id=>(C.planos||[]).find(p=>p.id===id),vid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -31,7 +33,7 @@ return `<header class="top"><div class="mono">D</div><div class="brand">Petrópo
 Object.entries(CATS).map(([k,c])=>`<button class="card cat" onclick="go('cat',{cat:'${k}'})"><span class="ico">${c[0]}</span><span><b>${c[1]}</b><small>${c[2]}</small></span><span class="arrow">›</span></button>`).join("")+
 `<button class="card cat" onclick="go('planos')"><span class="ico">${ICp}</span><span><b>Planos mensais</b><small>Cabelo e barba com datas já garantidas</small></span><span class="arrow">›</span></button>`+
 (tk?`<button class="card cat" onclick="go('meuplano',{tok:'${h(tk)}'})"><span class="ico">${ICp}</span><span><b>Meu plano</b><small>Saldo, datas e renovação</small></span><span class="arrow">›</span></button>`:"")+
-`<div class="card sec s360 dark"><img class="bgi" src="img/barbearia-navalha.jpg" alt="" loading="lazy" decoding="async" onerror="bgx(this)"><div class="in2"><h2>Atendimento 360°</h2><p>Em um só lugar, o cuidado com o seu visual por inteiro:</p><ul class="inc"><li><b>Barbearia:</b> corte, barba e sobrancelha.</li><li><b>Visagismo:</b> o visual pensado para os seus traços e a sua personalidade.</li><li><b>Consultoria de imagem:</b> cores, estilo e presença.</li></ul></div></div>
+`<div class="card sec s360 dark"><img class="bgi" src="img/barbearia-navalha.jpg" data-n="barbearia-navalha" data-e="0" alt="" loading="lazy" decoding="async" onerror="bgx(this)"><div class="in2"><h2>Atendimento 360°</h2><p>Em um só lugar, o cuidado com o seu visual por inteiro:</p><ul class="inc"><li><b>Barbearia:</b> corte, barba e sobrancelha.</li><li><b>Visagismo:</b> o visual pensado para os seus traços e a sua personalidade.</li><li><b>Consultoria de imagem:</b> cores, estilo e presença.</li></ul></div></div>
 <div class="duo sec" data-opt><figure data-opt class="fig">${ph("noivo-pronto","Noivo pronto, de terno, para a cerimônia","fimg")}</figure><figure data-opt class="fig">${ph("noivo-abraco","David abraçando um noivo após o atendimento","fimg")}</figure></div>
 <div class="strip" data-opt>${ph("detalhe-ferramentas","Ferramentas de barbeiro em preto e branco","stripi")}</div>`+
 (pf.length?`<h2>Antes e depois</h2><div class="pf">${pf.map(u=>`<img loading="lazy" decoding="async" alt="Trabalho de David Oliveira" src="${h(u)}">`).join("")}</div>`:"")+

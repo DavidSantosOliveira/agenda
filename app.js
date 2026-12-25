@@ -74,7 +74,7 @@ const sc=()=>db.doc("config/main").set(C).then(()=>toast("Salvo ✓"),e=>toast(e
 /* ====== DIAS, ALMOÇO E HORÁRIOS LIVRES ====== */
 function dayInfo(k){const w=(C.hours.wd||{})[pd(k).getDay()],x=(C.exc||{})[k]||{};if(x.closed||!w)return{open:false};
 let L=null;if(x.lunch)L=[M(x.lunch[0]),M(x.lunch[1])];else if(C.lunch.on&&!x.nolunch)L=[M(C.lunch.start),M(C.lunch.end)];return{open:true,s:M(w[0]),e:M(w[1]),L}}
-function slots(date,s,busy){const i=dayInfo(date),out=[];if(!i.open)return out;const n=new Date(),now=ymd(n)===date?n.getHours()*60+n.getMinutes()+30:-1;
+function slots(date,s,busy,nw){const i=dayInfo(date),out=[];if(!i.open)return out;const n=new Date(),now=ymd(n)===date?n.getHours()*60+n.getMinutes()+(nw?0:30):-1;
 for(let m=i.s;m+s.dur<=i.e;m+=C.hours.step)if(m>=now&&!(i.L&&m<i.L[1]&&i.L[0]<m+s.dur)&&!busy.some(b=>(!b.exp||b.exp>Date.now())&&m<b.end&&b.start<m+s.dur))out.push(T(m));return out}
 function hoursText(){const wd=C.hours.wd||{},g=[];[1,2,3,4,5,6,0].forEach(d=>{const w=wd[d],k=w?w.join():"x",l=g[g.length-1];if(l&&l.k===k)l.e=d;else g.push({k,s:d,e:d,w})});
 const o=g.map(x=>cap(x.s===x.e?DN[x.s]:DN[x.s]+" a "+DN[x.e])+": "+(x.w?fh(x.w[0])+" às "+fh(x.w[1]):"fechado"));if(C.lunch.on)o.push("Almoço: "+fh(C.lunch.start)+" às "+fh(C.lunch.end));return o.join("<br>")}

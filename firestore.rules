@@ -13,7 +13,7 @@ service cloud.firestore {
       allow read: if true;
       allow create: if request.auth != null && request.resource.data.keys().hasOnly(['date','start','end','exp'])
         && request.resource.data.date is string && request.resource.data.start is int && request.resource.data.end is int
-        && request.resource.data.end > request.resource.data.start && request.resource.data.end - request.resource.data.start <= 300
+        && request.resource.data.end > request.resource.data.start && (request.resource.data.end - request.resource.data.start <= 300 || adm())
         && (!('exp' in request.resource.data) || request.resource.data.exp is int);
       allow update: if adm();
       allow delete: if adm() || mine(get(/databases/$(db)/documents/bookings/$(id)).data.uid)
@@ -25,8 +25,12 @@ service cloud.firestore {
       allow create: if mine(request.resource.data.uid) && request.resource.data.accepted == true
         && request.resource.data.name is string && request.resource.data.name.size() < 80
         && request.resource.data.phone is string && request.resource.data.phone.size() < 20;
+      allow update: if adm();
       allow delete: if adm() || mine(resource.data.uid);
     }
+
+    // Bloqueios de horário (motivo privado, só o dono lê e escreve)
+    match /blocks/{id} { allow read, write: if adm(); }
 
     match /clients/{id} { allow read, write: if adm(); }
 
