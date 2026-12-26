@@ -19,14 +19,14 @@ hours:{step:30,wd:{0:null,1:null,2:["09:00","18:00"],3:["09:00","18:00"],4:["09:
 /* Almoço padrão (desligado até você ativar no painel > Ajustes) */
 lunch:{on:false,start:"12:00",end:"13:00"},
 /* Dias fechados (feriados, folgas). Também dá para mudar no painel > Dias. */
-exc:{"2026-12-25":{closed:1},"2027-01-01":{closed:1}},
+exc:{"2026-12-25":{closed:1},"2027-01-01":{closed:1},"2027-01-02":{closed:1},"2027-01-03":{closed:1},"2027-01-04":{closed:1},"2027-01-05":{closed:1},"2027-01-06":{closed:1},"2027-01-07":{closed:1}},
 prem:{
 essencial:{sub:"Dia do Noivo no estúdio",modo:"Presencial no estúdio — Rua Manoel Muniz Falcão 75/80, Corrêas, Petrópolis.",para:"para o noivo que quer o essencial impecável, com horário exclusivo no estúdio.",inc:["Corte com visagismo","Aparo e modelagem da barba","Camuflagem","Cuidados com as unhas","Dressing (ajuste e finalização do visual)"]},
 gold:{sub:"Dia do Noivo in loco",modo:"Presencial, in loco em Petrópolis e região serrana.",para:"para o noivo que quer viver a preparação com calma, elegância e exclusividade, no local escolhido.",from:1,ref:1990,inc:["Corte com visagismo","Aparo e modelagem da barba","Camuflagem","Cuidados com as unhas","Dressing","Atendimento exclusivo durante todo o período","Acompanhamento até a saída para a cerimônia","Organização prévia de horários e estrutura com a cerimonialista"]},
 diamante:{sub:"Assessoria 360° do noivo",durTxt:"4h no dia + encontros prévios",modo:"Presencial, in loco em Petrópolis e região serrana.",para:"para o noivo que quer ser acompanhado do traje ao altar, com estratégia de imagem completa.",from:1,ref:3690,inc:["Tudo do Plano Ouro","Consultoria de imagem pré-casamento com análise de corpo e rosto (visagismo)","Orientação na escolha do traje (modelo, cor e caimento para o tipo de corpo e estilo do casamento)","Orientação de cores aplicada ao traje e acessórios","Cronograma de grooming dos 30 a 60 dias anteriores","Kit exclusivo do noivo","Tábua de frios e bebidas na preparação","Assessoria completa para a surpresa da noiva (organização, planejamento e execução; itens da surpresa não inclusos)"]},
 completa:{},coloracao:{}},
 planos:[{id:"fid",name:"Fidelidade",price:100,visits:4,svc:"combo"},{id:"ess",name:"Essencial",price:85,visits:2,svc:"combo"},{id:"cab",name:"Cabelo",price:65,visits:2,svc:"corte"}],
-pix:{key:"",nome:"DAVID OLIVEIRA",cidade:"PETROPOLIS"},tip:{on:true,vals:[5,10,15]},ver:4,portfolio:[],depo:[],
+pix:{key:"",nome:"DAVID OLIVEIRA",cidade:"PETROPOLIS"},tip:{on:true,vals:[5,10,15]},ver:5,portfolio:[],depo:[],
 services:[
 {id:"corte",cat:"barbearia",name:"Corte de Cabelo",dur:30,price:40,book:1},
 {id:"barba",cat:"barbearia",name:"Barba",dur:30,price:35,book:1},
@@ -45,7 +45,7 @@ c.lunch={...DEF.lunch,...(d.lunch||{})};c.info={...DEF.info,...(d.info||{})};c.p
 c.exc=d.exc!==undefined?d.exc:DEF.exc;if(/definitivas em breve/.test(c.rules||""))c.rules=DEF.rules;
 c.services=(d.services&&d.services.length?d.services:DEF.services).map(s=>({...s}));
 DEF.services.forEach(s=>{if(!c.services.some(x=>x.id===s.id))c.services.push({...s})});
-c.services.forEach(s=>{const n=s.name.trim();if(s.id==="gold"&&/^(plano|assessoria)?\s*(gold|ouro)$/i.test(n))s.name="Assessoria Ouro";if(s.id==="diamante"&&/^(plano|assessoria)?\s*diamante$/i.test(n))s.name="Assessoria Diamante"});if((d.ver||0)<3)NV3(c);c.ver=4;c.planos=(d.ver||0)<4?DEF.planos:(d.planos||DEF.planos);c.pix={...DEF.pix,...(d.pix||{})};c.tip={...DEF.tip,...(d.tip||{})};if(/^\[|^$/.test(c.info.end||""))c.info.end=DEF.info.end;if(/^\[|^$/.test(c.info.bairro||""))c.info.bairro=DEF.info.bairro;if(/^\[/.test(c.info.pag||""))c.info.pag="";return c}
+c.services.forEach(s=>{const n=s.name.trim();if(s.id==="gold"&&/^(plano|assessoria)?\s*(gold|ouro)$/i.test(n))s.name="Assessoria Ouro";if(s.id==="diamante"&&/^(plano|assessoria)?\s*diamante$/i.test(n))s.name="Assessoria Diamante"});if((d.ver||0)<3)NV3(c);if((d.ver||0)<5){c.exc={...(c.exc||{})};for(let n=1;n<=7;n++){const k="2027-01-0"+n;c.exc[k]={...(c.exc[k]||{}),closed:1}}}c.ver=5;c.planos=(d.ver||0)<4?DEF.planos:(d.planos||DEF.planos);c.pix={...DEF.pix,...(d.pix||{})};c.tip={...DEF.tip,...(d.tip||{})};if(/^\[|^$/.test(c.info.end||""))c.info.end=DEF.info.end;if(/^\[|^$/.test(c.info.bairro||""))c.info.bairro=DEF.info.bairro;if(/^\[/.test(c.info.pag||""))c.info.pag="";return c}
 let C=norm({}),U=null,A=null,MINE=[],v={n:"home"},booted=0,unB=null,unP=null,io=null;
 const app=document.getElementById("app");
 const h=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -79,13 +79,13 @@ for(let m=i.s;m+s.dur<=i.e;m+=C.hours.step)if(m>=now&&!(i.L&&m<i.L[1]&&i.L[0]<m+
 function hoursText(){const wd=C.hours.wd||{},g=[];[1,2,3,4,5,6,0].forEach(d=>{const w=wd[d],k=w?w.join():"x",l=g[g.length-1];if(l&&l.k===k)l.e=d;else g.push({k,s:d,e:d,w})});
 const o=g.map(x=>cap(x.s===x.e?DN[x.s]:DN[x.s]+" a "+DN[x.e])+": "+(x.w?fh(x.w[0])+" às "+fh(x.w[1]):"fechado"));if(C.lunch.on)o.push("Almoço: "+fh(C.lunch.start)+" às "+fh(C.lunch.end));return o.join("<br>")}
 /* ====== NAVEGAÇÃO (rotas por # e botão voltar) ====== */
-const hashFor=x=>x.n==="cat"?"#"+HS[x.cat]:x.n==="book"?(x.sp?"#planos":x.use?"#plano-"+x.use:"#agendar-"+x.svc):x.n==="planos"||x.n==="planoinfo"||x.n==="subsum"?"#planos":x.n==="meuplano"?"#plano-"+x.tok:x.n==="admin"?"#admin":x.n==="done"?"#agendado":"";
+const hashFor=x=>x.n==="cat"?"#"+HS[x.cat]:x.n==="book"?(x.sp?"#planos":x.use?"#plano-"+x.use:"#agendar-"+x.svc):x.n==="planos"||x.n==="planoinfo"||x.n==="subsum"?"#planos":x.n==="meuplano"?"#plano-"+x.tok:x.n==="gorjeta"?"#gorjeta"+(x.bid?"-"+x.bid:""):x.n==="admin"?"#admin":x.n==="done"?"#agendado":"";
 const bk=id=>({n:"book",svc:id,d:"",t:"",name:"",phone:"",acc:0});
-function render(anim){if(unB&&v.n!=="book"){unB();unB=null}if(unP&&v.n!=="meuplano"){unP();unP=null}const f=()=>{draw();scrollTo(0,0)};
+function render(anim){if(unB&&v.n!=="book"){unB();unB=null}if(unP&&v.n!=="meuplano"){unP();unP=null}if(v.n!=="book")stopBZ();const f=()=>{draw();scrollTo(0,0)};
 if(anim&&!RM&&document.startViewTransition)document.startViewTransition(f);else{f();if(anim&&!RM){app.classList.remove("fade");void app.offsetWidth;app.classList.add("fade")}}}
 function go(n,p){v=Object.assign({n},p||{});const hh=hashFor(v);if(hh!==location.hash)history.pushState(null,"",location.pathname+location.search+hh);render(1)}
 function route(na){const hs=location.hash.slice(1),id=hs.slice(8);
-v=HR[hs]?{n:"cat",cat:HR[hs]}:/^agendar-/.test(hs)&&$(id)&&$(id).book?bk(id):hs==="admin"?{n:"admin",tab:"ag"}:hs==="planos"?{n:"planos"}:/^plano-/.test(hs)?{n:"meuplano",tok:hs.slice(6)}:{n:"home"};render(!na)}
+v=HR[hs]?{n:"cat",cat:HR[hs]}:/^agendar-/.test(hs)&&$(id)&&$(id).book?bk(id):hs==="admin"?{n:"admin",tab:"ag"}:hs==="gorjeta"||/^gorjeta-/.test(hs)?{n:"gorjeta",bid:hs.slice(8),gs:0}:hs==="planos"?{n:"planos"}:/^plano-/.test(hs)?{n:"meuplano",tok:hs.slice(6)}:{n:"home"};render(!na)}
 window.onpopstate=()=>route();
 auth.onAuthStateChanged(u=>{U=u;if(!u)auth.signInAnonymously().catch(()=>{});else if(!booted){booted=1;boot()}});
 function boot(){let first=1;const start=()=>{if(!first)return;first=0;route(1);setTimeout(()=>{const s=document.getElementById("splash");if(s){s.classList.add("out");setTimeout(()=>s.remove(),450)}},350)};
@@ -93,7 +93,7 @@ db.doc("config/main").onSnapshot(d=>{C=norm(d.exists?d.data():{});if(first)start
 const back=(to,c)=>`<button class="back" onclick="go('${to}'${c?",{cat:'"+c+"'}":""})">‹ Voltar</button>`;
 function reveal(){if(RM||!("IntersectionObserver" in window))return;io=io||new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.1});
 app.querySelectorAll(".card,.pf img,.sec").forEach(el=>{el.classList.add("rv");io.observe(el)})}
-function draw(){const ds=app.querySelector(".days"),sx=ds?ds.scrollLeft:0;app.innerHTML=({home,cat,book,done,admin,planos,planoinfo,subsum,meuplano})[v.n]();
+function draw(){const ds=app.querySelector(".days"),sx=ds?ds.scrollLeft:0;app.innerHTML=({home,cat,book,done,admin,planos,planoinfo,subsum,meuplano,gorjeta})[v.n]();
 const d2=app.querySelector(".days");if(d2){const on=d2.querySelector(".on");d2.scrollLeft=on&&v.cen!==v.d?on.offsetLeft-(d2.clientWidth-on.offsetWidth)/2:sx;v.cen=v.d}
 if(v.n==="home")loadMine();if(v.n==="home"||v.n==="cat")reveal()}
 /* ====== TELAS DO CLIENTE ====== */
@@ -103,7 +103,7 @@ const delB=id=>{const t=db.batch();t.delete(db.doc("bookings/"+id));t.delete(db.
 function svcCard(s){const a=$("corte"),b=$("barba"),sv=s.id==="combo"&&a&&b?a.price+b.price-s.price:0;
 return `<div class="card"><div class="row"><div><b>${h(s.name)}</b>${sv>0?` <span class="selo">Economize R$ ${sv}</span>`:""}<div class="mut">${fdur(s.dur)}</div></div><div class="price">${brl(s.price)}</div></div><div class="acts"><button class="btn" onclick="go('book',bk('${s.id}'))">Agendar</button></div></div>`}
 const getBusy=async d=>(await db.collection("busy").where("date","==",d).get()).docs.map(x=>x.data());
-function pick(k){v.d=k;v.t="";v.busy=null;draw();if(unB)unB();unB=db.collection("busy").where("date","==",k).onSnapshot(q=>{v.busy=q.docs.map(x=>x.data());if(v.n==="book"&&v.d===k&&!/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||""))draw()},()=>{v.busy=[];draw()})}
+function pick(k){v.d=k;v.t="";draw()}
 async function confirmBook(){const n=v.name.trim(),p=v.phone.replace(/\D/g,""),er=document.getElementById("err"),s=$(v.svc);
 if(n.length<2||p.length<10){er.textContent="Informe seu nome e um WhatsApp válido com DDD.";return}
 if(!v.acc){er.textContent="Aceite a política de atraso e cancelamento para continuar.";return}
@@ -123,8 +123,8 @@ const S={};A.s.forEach(x=>S[x.id]=x);A.vv.forEach(x=>{const u2=S[x.sub]||{};A.b.
 async function login(){const er=document.getElementById("err");try{await auth.signInWithEmailAndPassword(document.getElementById("em").value.trim(),document.getElementById("pw").value);A=null;v.tab="ag";draw()}catch(e){er.textContent="E-mail ou senha incorretos."}}
 function admin(){if(!isAdm())return back("home")+`<h2>Área do profissional</h2><div class="card"><label style="margin-top:0">E-mail</label><input id="em" type="email" autocomplete="username"><label>Senha</label><input id="pw" type="password" autocomplete="current-password"><div class="acts"><button class="btn" onclick="login()">Entrar</button></div><p class="mut" id="err" style="color:var(--bad)"></p></div>`;
 if(!A){load();return `<p class="mut">Carregando painel…</p>`}
-const tabs=[["ag","Agenda"],["dias","Dias"],["lem","Lembretes"],["as","Planos"],["px","Pix"],["cl","Clientes"],["sv","Serviços"],["aj","Ajustes"]];
-return `<div class="row"><div><h2>Painel</h2><div class="mut" style="font-size:12px">${h(U.email||"")}</div></div><button class="link" onclick="A=null;auth.signOut();go('home')">Sair</button></div><div class="tabs">${tabs.map(t=>`<button class="tab ${v.tab===t[0]?"on":""}" onclick="v.tab='${t[0]}';v.del='';draw()">${t[1]}</button>`).join("")}</div>`+pixWarn()+({ag,dias,lem,as:assin,px:pixTab,cl,sv,aj})[v.tab]()}
+const tabs=[["ag","Agenda"],["dias","Dias"],["lem","Lembretes"],["as","Planos"],["fi","Financeiro"],["px","Pix"],["cl","Clientes"],["sv","Serviços"],["aj","Ajustes"]];
+return `<div class="row"><div><h2>Painel</h2><div class="mut" style="font-size:12px">${h(U.email||"")}</div></div><button class="link" onclick="A=null;auth.signOut();go('home')">Sair</button></div><div class="tabs">${tabs.map(t=>`<button class="tab ${v.tab===t[0]?"on":""}" onclick="v.tab='${t[0]}';v.del='';draw()">${t[1]}</button>`).join("")}</div>`+pixWarn()+({ag,dias,lem,as:assin,px:pixTab,fi:finTab,cl,sv,aj})[v.tab]()}
 const sorted=()=>[...A.b].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
 async function askDelA(id){if(v.del===id){await delAny(A.b.find(x=>x.id===id));v.del="";A=null}else v.del=id;draw()}
 function ag(){const td=ymd(new Date()),L=sorted(),up=L.filter(b=>b.date>=td),cn=new Set(A.b.map(b=>b.phone));A.c.forEach(c=>cn.add(c.id));

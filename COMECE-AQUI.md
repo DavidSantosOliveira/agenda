@@ -37,3 +37,8 @@ Guarde esta pasta no HD externo. O GitHub é a segunda cópia.
 ## Atualização 5 — agendamento manual e bloqueios no painel
 1. Firebase > Firestore > **Regras**: cole o novo `firestore.rules` e **Publique** (necessário: novas permissões para remarcar e bloquear).
 2. Suba no GitHub todos os arquivos do zip (novo: `admin2.js`).
+
+## Atualização 6 — gorjeta, férias, grade segura e financeiro
+1. Firebase > Firestore > **Regras**: cole o novo `firestore.rules` e **Publique** (obrigatório: novas coleções de gorjetas e financeiro, só o dono lê).
+2. Suba no GitHub todos os arquivos do zip (novo: `fin.js`).
+3. No painel: aba **Financeiro** (novo) e botão "Enviar lembrete de gorjeta" nos atendimentos concluídos.

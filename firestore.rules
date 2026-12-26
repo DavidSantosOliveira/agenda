@@ -34,6 +34,24 @@ service cloud.firestore {
 
     match /clients/{id} { allow read, write: if adm(); }
 
+    // Financeiro e gorjetas: só o dono lê. O cliente só pode registrar "informei o Pix" (uma vez por atendimento) ou pedir para não receber o aviso.
+    match /pays/{id} { allow read, write: if adm(); }
+    match /fin/{id} { allow read, write: if adm(); }
+    match /tips/{id} {
+      allow read: if adm();
+      allow create: if adm() || (request.auth != null && request.resource.data.keys().hasOnly(['bid','amount','date','ts','st'])
+        && request.resource.data.st == "informada" && request.resource.data.amount is number
+        && request.resource.data.amount >= 1 && request.resource.data.amount <= 1000
+        && request.resource.data.bid is string && request.resource.data.bid.size() <= 40
+        && (request.resource.data.bid == "" || request.resource.data.bid == id));
+      allow update, delete: if adm();
+    }
+    match /tipout/{id} {
+      allow read: if adm();
+      allow create: if request.auth != null && request.resource.data.keys().hasOnly(['ts']);
+      allow delete: if adm();
+    }
+
     // Índice privado: liga o horário de um plano à visita (só o dono lê)
     match /vidx/{id} {
       allow read: if adm();
